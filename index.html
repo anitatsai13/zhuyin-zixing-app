@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
 <title>字音字形學習 App</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#9a3b2e">
@@ -12,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="字音字形">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <style>
-  :root{--ink:#2b2622;--ink-soft:#6b6258;--paper:#f6f1e7;--paper-2:#fffdf8;--accent:#9a3b2e;--accent-soft:#c97c52;--gold:#b8893b;--green:#4a7c4e;--red:#b5443a;--line:#e3d9c6;--blue:#3f6f8f;--shadow:0 6px 22px rgba(60,45,30,.12)}
+  :root{color-scheme:dark;--ink:#f1f5f9;--ink-soft:#94a3b8;--paper:#0f172a;--paper-2:#1e293b;--accent:#f87171;--accent-soft:#fb923c;--gold:#fbbf24;--green:#4ade80;--red:#f87171;--line:#334155;--blue:#60a5fa;--shadow:0 6px 22px rgba(0,0,0,.35)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:radial-gradient(circle at 20% 0%,#fbf6ec,transparent 60%),radial-gradient(circle at 90% 100%,#f1e8d6,transparent 55%),var(--paper);color:var(--ink);min-height:100vh}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
   .wrap{max-width:680px;margin:0 auto;padding:18px 16px 90px}
   header{text-align:center;padding:8px 0 4px}
   header h1{margin:0;font-size:26px;letter-spacing:4px;font-weight:800;font-family:"DFKai-SB","Kaiti TC","BiauKai",serif;color:var(--ink)}
@@ -216,6 +217,15 @@
   .pgw b{font-family:"DFKai-SB","Kaiti TC",serif;font-size:17px;color:var(--ink)} .pgw span{font-size:12.5px;color:var(--ink-soft)}
   .pgw .pgc{margin-left:auto;font-size:12px;font-weight:700}
   @media(max-width:600px){.pgmis{margin-left:0;width:100%}.pgw .pgc{margin-left:0;width:100%}}
+  .ds-seg button.on{background:#334155;color:#fff}
+  .chip.qvol,.pill,.opt .k,.lesson-tag,.dg-say,.pgold{background:#253349;color:var(--ink-soft)}
+  .pill.poly{background:#33260b;color:var(--gold)}.pill.sim{background:#172b47;color:var(--blue)}.pill.opp,.badge.成語,.blank{background:#36171d;color:var(--accent)}
+  .badge.詞語{background:#172b47;color:var(--blue)}.badge.單字{background:#0e2e20;color:var(--green)}
+  .opt.correct,.pgst.done,.pgw.fixed,.authbar{background:#0e2e20;color:var(--green)}
+  .opt.wrong,.pgw{background:#36171d;color:var(--red)}
+  .pgst.doing{background:#33260b;color:var(--gold)}.pgst.todo{background:#253349;color:var(--ink-soft)}
+  .dg-story{background:#253349;color:var(--ink)}
+  .pgcard.on{background:#2c1d1f}
 </style>
 </head>
 <body>
