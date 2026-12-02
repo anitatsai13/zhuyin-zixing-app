@@ -19,6 +19,9 @@
   header{text-align:center;padding:8px 0 4px}
   header h1{margin:0;font-size:26px;letter-spacing:4px;font-weight:800;font-family:"DFKai-SB","Kaiti TC","BiauKai",serif;color:var(--ink)}
   header .sub{color:var(--ink-soft);font-size:13px;margin-top:4px;letter-spacing:1px}
+  .site-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .site-links a{color:var(--accent);background:var(--paper-2);border:1.5px solid var(--line);border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:700;text-decoration:none;transition:.15s}
+  .site-links a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
   .ds-seg{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
   .ds-seg button{flex:1;min-width:96px;border:0;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:9px 8px;font-size:14px;font-weight:700;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s}
@@ -217,7 +220,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><h1>國中國文 字音字形・成語擂臺</h1><div class="sub">康軒 1上 · 1下 · 2上 · 2下 · 3上 · 3下 · 讀典故知文史</div></header>
+  <header><h1>國中國文 字音字形・成語擂臺</h1><div class="sub">康軒 1上 · 1下 · 2上 · 2下 · 3上 · 3下 · 讀典故知文史</div><div class="site-links"><a href="https://anitatsai13.github.io/yuwen-tiandi-app/">📖 國文語文天地（含 1～6 冊題庫）</a><a href="https://anitatsai13.github.io/xingyinyi-app/">🔍 形音義辨識</a></div></header>
   <div class="ds-seg" id="dsSeg"></div>
   <div class="tabs" id="tabbar"></div>
   <div id="stage"></div>
