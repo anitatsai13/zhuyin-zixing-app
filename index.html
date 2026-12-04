@@ -116,7 +116,7 @@
 
   .q-prompt{background:var(--paper-2);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);padding:24px 18px;text-align:center;margin-bottom:16px}
   .q-type{font-size:12px;color:#fff;letter-spacing:2px;font-weight:700;padding:3px 12px;border-radius:99px;display:inline-block;margin-bottom:10px}
-  .q-type.sound{background:var(--blue)} .q-type.form{background:var(--accent-soft)} .q-type.mean{background:rgba(243,219,112,.18);color:#f3db70}
+  .q-type.sound{background:rgba(244,114,182,.18);color:var(--hl)} .q-type.form{background:rgba(244,114,182,.18);color:var(--hl)} .q-type.mean{background:rgba(244,114,182,.18);color:var(--hl)}
   .q-big{font-family:"DFKai-SB","Kaiti TC",serif;font-weight:700;margin:6px 0 4px;color:var(--ink);line-height:1.3;word-break:break-all}
   .q-small{color:var(--ink-soft);font-size:14px;line-height:1.7}
   .options{display:grid;gap:10px}
@@ -136,7 +136,7 @@
   .result .big{font-size:54px;font-weight:800;color:#93c5fd} .result p{color:var(--ink-soft);margin:8px 0 20px}
 
   .theme{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
-  .theme h3{margin:0 0 10px;font-size:15px;color:#93c5fd;font-weight:800;letter-spacing:1px}
+  .theme h3{margin:0 0 10px;font-size:15px;color:var(--hl);font-weight:800;letter-spacing:1px}
   .lesson-tag{display:inline-block;font-size:11px;background:#efe6d2;color:var(--gold);padding:2px 8px;border-radius:99px;margin-right:8px;font-weight:700;vertical-align:middle}
   .idiom{padding:8px 0;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
   .idiom:first-of-type{border-top:0}
@@ -563,7 +563,7 @@ function renderFillList(el,ds){
     const show=twoFilter(ds.lessons,vf,lf);let h='';
     show.forEach(L=>{
       h+=`<div class="theme"><h3><span class="lesson-tag">${L.lesson}</span>字音字形 ${L.items.length} 題</h3>`;
-      L.items.forEach(it=>{const hw=(it.ask==='form'?markDup:(w,c,f)=>w.replace(c,f(c)))(it.word,it.char,c=>`<span style="color:var(--accent);font-size:inherit;font-weight:inherit">${c}</span>`);h+=`<div class="idiom"><b style="min-width:6em">${hw}</b><span>${it.yin}</span></div>`;});
+      L.items.forEach(it=>{const hw=(it.ask==='form'?markDup:(w,c,f)=>w.replace(c,f(c)))(it.word,it.char,c=>`<span style="color:var(--hl);font-size:inherit;font-weight:inherit">${c}</span>`);h+=`<div class="idiom"><b style="min-width:6em">${hw}</b><span>${it.yin}</span></div>`;});
       h+=`</div>`;
     });
     el.querySelector('#flarea').innerHTML=h||'<div class="result"><p>此範圍沒有題目</p></div>';
@@ -599,7 +599,7 @@ function renderFillQuiz(el,ds){
       s=`<div class="q-prompt"><div class="q-type form">字形 · 選國字</div><div class="q-big" style="font-size:32px">${blanked}</div><div class="q-small">${it.yin}</div></div><div class="options">`;
       opts.forEach((o,i)=>s+=`<button class="opt" data-v="${o}"><span class="k">${'ABCD'[i]}</span><span style="font-family:'DFKai-SB','Kaiti TC',serif;font-size:24px">${o}</span></button>`);
     }else{
-      correct=it.yin;const hw=it.word.replace(it.char,`<span style="color:var(--accent)">${it.char}</span>`);const opts=soundOpts(it);
+      correct=it.yin;const hw=it.word.replace(it.char,`<span style="color:var(--hl)">${it.char}</span>`);const opts=soundOpts(it);
       s=`<div class="q-prompt"><div class="q-type sound">字音 · 選注音</div><div class="q-big" style="font-size:30px">${hw}</div><div class="q-small">「${it.char}」的注音？</div></div><div class="options">`;
       opts.forEach((o,i)=>s+=`<button class="opt" data-v="${o}"><span class="k">${'ABCD'[i]}</span><span>${o}</span></button>`);
     }
@@ -830,7 +830,7 @@ function wqBuild(Q){
     if(Q.form){correct=it.char;const blanked=markDup(it.word,it.char,c=>[...c].map(()=>'<span class="blank">？</span>').join(''));
       prompt=`<div class="q-type form">字形 · 選國字</div><div class="q-big" style="font-size:32px">${blanked}</div><div class="q-small">${it.yin}</div>`;
       opts=fillFormOpts(it,pool).map(o=>({v:o,h:`<span style="font-family:'DFKai-SB','Kaiti TC',serif;font-size:24px">${o}</span>`}));}
-    else{correct=it.yin;const hw=it.word.replace(it.char,`<span style="color:var(--accent)">${it.char}</span>`);
+    else{correct=it.yin;const hw=it.word.replace(it.char,`<span style="color:var(--hl)">${it.char}</span>`);
       prompt=`<div class="q-type sound">字音 · 選注音</div><div class="q-big" style="font-size:30px">${hw}</div><div class="q-small">「${it.char}」的注音？</div>`;
       opts=fillSoundOpts(it,pool).map(o=>({v:o,h:o}));}
     return {prompt,opts,correct,cshow:correct,fb:`<div class="fb-def">${it.word}（${it.yin}）</div>`,
