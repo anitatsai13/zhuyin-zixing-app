@@ -825,7 +825,7 @@ function renderWrong(el){
   let auth='';
   if(!SB_ON){auth=`<div class="wnote">（雲端會員尚未設定）</div>`;}
   else if(isLoggedIn()){auth=`<div class="authbar"><span>☁ 已登入：<b>${acctName()}</b></span><button class="btn btn-ghost" id="alogout" style="flex:0 0 auto;padding:8px 12px;font-size:13px">登出</button></div>`;}
-  else{auth=`<div class="authcard"><div class="authrow"><input id="aacc" placeholder="帳號" autocomplete="username"><input id="apw" type="password" placeholder="密碼（至少 6 碼）" autocomplete="current-password"></div><div class="authrow"><button class="btn btn-main" id="alogin">登入</button><button class="btn btn-ghost" id="areg">註冊新帳號</button></div><div class="authmsg" id="amsg">登入後錯題會存到雲端，換手機或電腦重新登入都看得到。</div></div>`;}
+  else{auth=`<div class="authcard"><div class="authrow"><input id="aacc" placeholder="Account or e-mail" autocomplete="username"><input id="apw" type="password" placeholder="password" autocomplete="current-password"></div><div class="authrow"><button class="btn btn-main" id="alogin">登入</button><button class="btn btn-ghost" id="areg">註冊新帳號</button></div><div class="authmsg" id="amsg">登入後錯題會存到雲端，換手機或電腦重新登入都看得到。</div></div>`;}
   el.innerHTML=auth+`<div id="wbody"></div>`;
   if(SB_ON&&isLoggedIn()){el.querySelector('#alogout').onclick=()=>{doLogout();renderWrong(el);};}
   else if(SB_ON){
